@@ -272,3 +272,24 @@ The SDK's Apache-2.0 license is included alongside the generated bundle.
 <div align="center">
 <sub>◪ is the supermemory mark. Whenever you see it (the recall strip, notices, or Claude's answers), that information came from supermemory.</sub>
 </div>
+
+
+## Database Schema
+
+```mermaid
+erdDiagram
+  Item ||--o{ Tag : has
+  Item ||--o{ ItemHistory : records
+  Tag ||--o{ Item : tagged
+  ItemHistory }o--|| Item : of
+```
+
+### Tables
+| Table | Columns | Purpose |
+|-------|---------|---------|
+| `items` | id, name, status, created_at | Main entities |
+| `tags` | id, name, color | Labels/metadata |
+| `items_tags` | item_id, tag_id | Many-to-many join |
+
+### Flyway migrations
+All schema changes via Flyway — files in `src/main/resources/db/migration/`
